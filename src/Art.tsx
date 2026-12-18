@@ -1,3 +1,5 @@
+import {Basket,Bookshelf,StorageBox} from './illustrations/Furniture';
+import {Balloon} from './illustrations/Balloon';
 import {Night} from './illustrations/Night';
 import {SortingToyArt} from './SortingToyArt';
 import {HouseholdSoundDrawing} from './illustrations/life/Household';
@@ -14,7 +16,7 @@ import {PhotoArt} from './PhotoArt';
 import {encyclopediaPhoto} from './courses/encyclopedia/catalog';
 import {SingleColorArt} from './SingleColorArt';
 import {ColorArt} from './ColorArt';
-import {colorArtLabel} from './colorContent';
+import {colorArtLabel,colorPalette} from './colorContent';
 import {extraAnimalLabels} from './ExtraAnimalArt';
 import {AnimalArt,animalNames,type AnimalName} from './AnimalArt';
 import type {Art as ArtName} from './types';
@@ -48,16 +50,17 @@ return <svg className={'art '+className} viewBox="0 0 400 300" role="img" aria-l
 <SingleColorArt name={name}/>
 
 {name==='blocks'&&<g transform="translate(200 160) scale(3.2)"><SortingToyArt kind="blocks"/></g>}
-{name==='box'&&<><path d="M90 178 113 140H287L310 178Z" fill="#84573d"/><rect x="90" y="170" width="220" height="90" rx="15" fill="#c5a47c"/><path d="M100 196 H300" stroke="#ad8e68" strokeWidth="4"/><rect x="122" y="110" width="67" height="67" rx="7" fill="#d49179" transform="rotate(-8 150 145)"/><rect x="205" y="122" width="65" height="55" rx="7" fill="#92aa90"/><path d="M185 117 L222 56 259 117Z" fill="#e4c67c"/><rect x="84" y="170" width="232" height="24" rx="7" fill="#d39558"/><rect x="164" y="210" width="72" height="18" rx="9" fill="#805438"/></>}
-{['ball','basket'].includes(name)&&<><g transform={name==='basket'?'translate(200 150) scale(2.2)':'translate(200 154) scale(3.4)'}><SortingToyArt kind="ball"/></g>{name==='basket'&&<><path d="M105 188 H295 L272 263 H128Z" fill="#a9b99b"/>{[145,175,205,235,265].map(x=><path key={x} d={`M${x} 193 L${200+(x-200)*.78} 257`} stroke="#7e9979" strokeWidth="6"/>) }<path d="M119 218H281M125 239H275" stroke="#d6dda8" strokeWidth="7"/><path d="M104 190H296" stroke="#628166" strokeWidth="15" strokeLinecap="round"/></>}</>}
+{name==='box'&&<StorageBox><g transform="translate(200 109) scale(1.93)"><SortingToyArt kind="blocks"/></g></StorageBox>}
+{name==='ball'&&<g transform="translate(200 158) scale(3.4)"><SortingToyArt kind="ball"/></g>}
+{name==='basket'&&<Basket><g transform="translate(200 127) scale(2.55)"><SortingToyArt kind="ball"/></g></Basket>}
 {name==='book'&&<HouseholdSoundDrawing id="pages"/>}
-{name==='shelf'&&<><rect x="99" y="107" width="202" height="157" rx="8" fill="#bf9c73"/><rect x="115" y="123" width="170" height="121" fill="#f1e5cb"/>{['#94ac95','#d4977e','#e4c47d','#9baeb6'].map((c,i)=><rect key={c} x={128+i*35} y={145-i%2*17} width="28" height={94+i%2*17} rx="4" fill={c}/>)}<path d="M130 172H154M165 157H189M200 172H224M235 157H259M130 223H154M165 223H189M200 223H224M235 223H259" stroke="#fff2cd" strokeWidth="6"/><path d="M110 243 H290" stroke="#ad8962" strokeWidth="9"/></>}
+{name==='shelf'&&<Bookshelf/>}
 {name==='color-balloons'&&<g className="character">
-{(name==='color-balloons'?['red-balloon','yellow-balloon','blue-balloon']:[name]).map((balloon,i)=>{
- const fill=balloon==='red-balloon'?'#df443d':balloon==='yellow-balloon'?'#f2ce37':'#3889d6';
- const x=name==='color-balloons'?120+i*80:200,y=name==='color-balloons'?110+(i===1?-25:10):118;
- return <g key={balloon}><path d={`M${x} ${y+64} Q${x-20} 220 200 265`} fill="none" stroke="#a59c83" strokeWidth="3"/><ellipse cx={x} cy={y} rx={name==='color-balloons'?43:68} ry={name==='color-balloons'?54:83} fill={fill}/><path d={`M${x} ${y+(name==='color-balloons'?51:80)} l-8 13 h16 Z`} fill={fill}/><ellipse cx={x-18} cy={y-20} rx="8" ry="16" fill="#fff" opacity=".35" transform={`rotate(25 ${x-18} ${y-20})`}/></g>
-})}</g>}
+ <path d="M126 184Q129 235 200 266Q267 238 274 184M200 266Q176 193 200 148" fill="none" stroke="#99876b" strokeWidth="3"/>
+ <g transform="translate(111 121) rotate(-14) scale(.69)"><Balloon fill={colorPalette.red.fill}/></g>
+ <g transform="translate(289 121) rotate(14) scale(.69)"><Balloon fill={colorPalette.blue.fill}/></g>
+ <g transform="translate(200 84) scale(.71)"><Balloon fill={colorPalette.yellow.fill}/></g>
+</g>}
 </>}</Modeling>
 </>}
 </svg>}

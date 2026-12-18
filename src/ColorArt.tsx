@@ -1,3 +1,4 @@
+import {Balloon} from './illustrations/Balloon';
 import {ThreeColorArt,isThreeColorShape,type ThreeColorShape} from './ThreeColorArt';
 import type {ReactNode} from 'react';
 import {colorPalette,colorObjects,type ColorId,type ColorObjectArt,type ColorShape} from './colorContent';
@@ -6,7 +7,7 @@ export function ColorArt({name}:{name:string}){
  if(name.endsWith('-balloon')){
   const color=colorPalette[name.slice(0,-8) as ColorId];
   if(!color)return null;
-  return <g className="character"><path d="M200 198 Q170 230 200 265" fill="none" stroke="#a59c83" strokeWidth="3"/><ellipse cx="200" cy="118" rx="68" ry="83" fill={color.fill} stroke="#77766b" strokeWidth="2"/><path d="M200 198 l-8 13 h16Z" fill={color.fill}/><ellipse cx="182" cy="98" rx="8" ry="16" fill="#fff" opacity=".35" transform="rotate(25 182 98)"/></g>;
+  return <g className="character"><path d="M200 208Q170 230 200 265" fill="none" stroke="#a59c83" strokeWidth="3"/><g transform="translate(200 118)"><Balloon fill={color.fill}/></g></g>;
  }
  const object=colorObjects[name as ColorObjectArt];if(!object)return null;
  const colors=object.colors.map(c=>colorPalette[c].fill);

@@ -11,6 +11,7 @@ export function ShapeArt({n,object=false}:{n:number;object?:boolean}){
     {Array.from({length:16},(_,i)=><ellipse key={i} transform={`rotate(${i*22.5} 200 150)`} cx="200" cy="82" rx="5" ry="2" fill="#5387a0" stroke="none"/>)}
    </>}
    {n===2&&<>
+    <path d="M116 233 200 67 284 233" stroke="#ffe4a2" strokeWidth="5"/>
     <path d="M200 107 252 212H148Z" stroke="#b07735" fill="#fff9eb"/>
     {Array.from({length:17},(_,i)=><path key={i} d={`M${120+i*10} 238v-${i%4?8:16}`} stroke="#725333"/>)}
    </>}
@@ -22,15 +23,20 @@ export function ShapeArt({n,object=false}:{n:number;object?:boolean}){
    </>}
    {n===4&&<>
     <path d="M144 260V49H256V260M158 64H242V134H158ZM158 176H242V243H158Z" stroke="#875537" strokeWidth="6"/>
+    <path d="M165 122V71H234M165 232V183H234" stroke="#a0623b" strokeWidth="7"/>
+    <path d="M143 87v22M143 197v22" stroke="#5d5544" strokeWidth="7"/>
     <path d="M160 131H239V66M160 240H239V178" stroke="#e3ac79"/>
     <rect x="224" y="142" width="14" height="26" rx="5" fill="#75513d" stroke="none"/>
     <circle cx="231" cy="152" r="9" fill="#ffda77" stroke="#916331"/>
    </>}
    {n===5&&<>
     <ellipse cx="200" cy="150" rx="94" ry="64" fill="#add2db" stroke="#956734"/>
+    <ellipse cx="200" cy="150" rx="88" ry="58" stroke="#dff3fb"/>
+    <path d="M225 199Q267 187 276 156M115 119Q125 98 162 86" stroke="#fff1b7" strokeWidth="5" strokeLinecap="round"/>
     <path d="M142 180 209 103M166 183 218 123" stroke="white" opacity=".72" strokeWidth="12"/>
    </>}
    {(n===6||n===10)&&<>
+    <g transform="translate(10 6) scale(.95)" stroke="#c7883d" strokeWidth="5">{outline}</g>
     <g transform="translate(30 22.5) scale(.85)" stroke="#fff0be" strokeWidth="6">{outline}</g>
     {[[185,136],[222,165],[176,177],[211,116],[201,195],[242,139],[156,140]].map(([x,y])=><path key={x} transform={`translate(${x} ${y}) rotate(${x})`} d="M-6 3Q-6-5 1-7Q9-1 5 5Q0 8-6 3" fill="#875030" stroke="none"/>)}
    </>}
@@ -41,12 +47,16 @@ export function ShapeArt({n,object=false}:{n:number;object?:boolean}){
    </>}
    {n===8&&<>
     <path d="M200 42 278 150H200L122 150 200 258Z" fill="#64a4ac" stroke="none"/>
-    <path d="M200 40V260M120 150H280M200 260Q220 302 264 276T338 276"/>
-    {[220,270,312].map((x,i)=><path key={x} transform={`translate(${x} ${[282,273,265][i]}) rotate(${i===1?-25:20})`} d="M-11-9 11 9V-9L-11 9Z" fill="#d55b48" stroke="none"/>)}
+    <path d="M200 60L135 150 200 241 265 150Z" stroke="#ffe6ae" strokeDasharray="6 5"/>
+    <path d="M200 40V260M120 150H280M200 260Q220 297 264 273T338 273"/>
+    <circle cx="200" cy="150" r="6" fill="#ffe0a0"/>
+    {[220,270,312].map((x,i)=><path key={x} transform={`translate(${x} ${[278,270,261][i]}) rotate(${i===1?-25:20})`} d="M-11-9 11 9V-9L-11 9Z" fill="#d55b48" stroke="none"/>)}
    </>}
    {n===9&&<>
     <path d="M91 67H309L301 103H99Z" fill="#e29464" stroke="#985535"/>
     <path d="M102 110H298M128 229H272" stroke="#9b4f33" strokeWidth="9"/>
+    <path d="M294 116L268 224H250L276 116Z" fill="#a35336" stroke="none"/>
+    <path d="M121 157H279M124 171H276" stroke="#f4c590" strokeWidth="5"/>
     <path d="M110 79H286M126 126 143 207" stroke="#f2b28c" strokeWidth="6"/>
    </>}
   </g>}
