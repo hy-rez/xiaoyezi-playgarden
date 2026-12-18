@@ -26,13 +26,11 @@ export function ColorArt({name}:{name:string}){
    <circle cx="70" cy="171" r="3" fill={first}/><circle cx="330" cy="171" r="3" fill={colors.at(-1)}/>
   </>,
   ball:<>
-   {colors.map((fill,i)=>{const a=-Math.PI/2+i*2*Math.PI/colors.length,b=a+2*Math.PI/colors.length;return <path key={i} d={`M200 150 L${200+95*Math.cos(a)} ${150+95*Math.sin(a)} A95 95 0 ${b-a>Math.PI?1:0} 1 ${200+95*Math.cos(b)} ${150+95*Math.sin(b)}Z`} fill={fill}/>})}
-   <circle cx="200" cy="150" r="95" fill="none"/>
-   <path d="M132 99 Q112 132 121 159" {...light} strokeWidth="7" strokeLinecap="round"/>
-   <path d="M259 211 Q230 240 191 234" fill="none" stroke={seam} opacity=".2" strokeWidth="5"/>
-   <circle cx="200" cy="150" r="10" fill={first}/><circle cx="200" cy="150" r="4" fill="none" strokeWidth="1"/>
-   <path d="M197 147 l6 6 M203 147 l-6 6" strokeWidth="1" opacity=".45"/>
-   {colors.map((_,i)=>{const a=-Math.PI/2+i*2*Math.PI/colors.length;return <path key={i} d={`M${200+Math.cos(a)*17+3} ${150+Math.sin(a)*17+3} L${200+Math.cos(a)*86+3} ${150+Math.sin(a)*86+3}`} {...stitch}/>})}
+   <circle cx="200" cy="150" r="95" fill={first}/>
+   <path d="M172 59A95 95 0 0 1 228 241Q123 177 172 59" fill={second}/>
+   <path d="M108 127Q207 195 279 97M129 213Q177 180 213 244M234 62Q209 95 295 146" fill="none" stroke={seam} opacity=".6" strokeWidth="4"/>
+   <path d="M132 99Q112 132 121 159" {...light} strokeWidth="8" strokeLinecap="round"/>
+   <path d="M259 211Q230 240 191 234" fill="none" stroke={seam} opacity=".2" strokeWidth="5"/>
   </>,
   kite:<>
    <path d="M200 222 Q242 236 217 254 Q193 267 218 285" fill="none" stroke="#9b896e" strokeWidth="2.5"/>

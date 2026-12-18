@@ -1,3 +1,4 @@
+import {Modeling} from './illustrations/Modeling';
 /** A friendly, clothed child in the garden's flat illustration palette. */
 export function BodyCover({className=''}:{className?:string}){
  return <svg className={'art '+className} viewBox="0 0 400 300" role="img" aria-label="挥手的小朋友，认识我们的身体">
@@ -5,7 +6,7 @@ export function BodyCover({className=''}:{className?:string}){
   <circle cx="75" cy="60" r="18" fill="#eed798"/>
   <path d="M300 82Q335 40 354 85Q330 105 300 82" fill="#c1d0ab"/>
   <path d="M40 252Q60 217 80 252M325 252Q345 212 360 249" stroke="#9aac82" fill="none" strokeWidth="7" strokeLinecap="round"/>
-  <g className="character" strokeLinecap="round" strokeLinejoin="round">
+  <Modeling><g className="character" strokeLinecap="round" strokeLinejoin="round">
    <path d="M180 224 177 260M218 224 223 260" stroke="#d6b18b" strokeWidth="19"/>
    <path d="M166 263h17M217 263h20" stroke="#8f9d83" strokeWidth="17"/>
    <path d="M171 145Q148 168 137 194" stroke="#e7bf9b" strokeWidth="18" fill="none"/>
@@ -27,5 +28,5 @@ export function BodyCover({className=''}:{className?:string}){
    <ellipse cx="227" cy="104" rx="7" ry="4" fill="#dcac96"/>
    <path d="M189 112Q200 124 211 112" stroke="#98735f" strokeWidth="3" fill="none"/>
   </g>
- </svg>;
+ </Modeling></svg>;
 }

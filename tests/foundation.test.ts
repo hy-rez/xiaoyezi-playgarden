@@ -46,13 +46,18 @@ describe('数字与数量1～20',()=>{
    }
    const q=lesson.questions.find(q=>q.audio===`numbers-q-${n}-1`)!;
    expect(q.options.map(o=>o.label)).toEqual([numberItems[n-1].name,numberItems[n-1].name]);
+   const scales=new Set<string>();
    for(let i=0;i<2;i++){
     const option=q.options[i],parts=option.art.split('-'),count=Number(parts[2]);
     expect(Number(parts[1])).toBe(n);expect(count).toBeGreaterThan(0);expect(count).toBeLessThanOrEqual(20);
     expect(count===n).toBe(i===q.answer);
     const svg=renderToStaticMarkup(createElement(Art,{name:option.art}));expect(svg.match(/data-count-item=/g)).toHaveLength(count);
     expect(svg).toContain(`data-count-item="${numberItems[n-1].id}"`);
+    for(const match of svg.matchAll(/data-count-item="[^"]+" transform="[^"]*scale\(([.\d]+)\)/g)){
+     scales.add(match[1]);
+    }
    }
+   expect(scales.size).toBe(1);
   }
  });
 });

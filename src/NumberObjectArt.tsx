@@ -1,27 +1,40 @@
+import {SortingProduceArt} from './SortingProduceArt';
+import {SortingTransportArt} from './SortingTransportArt';
+import {SortingTablewareArt} from './SortingTablewareArt';
+import {SortingToyArt} from './SortingToyArt';
 import {numberItems} from './numberContent';
-/** Each instance draws exactly one countable object in a 50 × 50 box. */
+/** Each instance draws exactly one countable object centred around the local origin. */
 export function NumberObjectArt({itemIndex}:{itemIndex:number}){
  const id=numberItems[itemIndex-1].id;
  switch(id){
- case 'apple':return <><path d="M0-14C-26-29-29 18-11 22Q0 27 11 22C29 18 26-29 0-14" fill="#d46950"/><path d="M0-14Q-2-26 6-28" stroke="#657b50" strokeWidth="4" fill="none"/></>;
- case 'pear':return <><path d="M-7-17C-8-30 8-30 9-17C9-6 25 4 20 17C14 31-18 29-22 15C-25 2-8-7-7-17" fill="#c5b24c"/><path d="M0-24 4-30" stroke="#657b50" strokeWidth="3"/></>;
- case 'banana':return <path d="M-22-20Q-8 10 23-12Q19 18-1 23Q-24 27-22-20Z" fill="#edc34f" stroke="#b89537" strokeWidth="2"/>;
- case 'orange':return <><circle r="23" fill="#e49a46"/><path d="M0-22Q5-32 19-27Q14-15 0-22" fill="#7d9d59"/></>;
- case 'strawberry':return <><path d="M-22-13Q0-25 22-13Q27 2 0 26Q-27 2-22-13" fill="#cc6250"/><path d="m-18-15 8-5 10 5 8-6 10 6-15 5Z" fill="#72944e"/>{[-10,0,10].map((x,i)=><path key={x} d={`M${x} ${i===1?12:0}v4`} stroke="#ffe1a0" strokeWidth="3"/>)}</>;
- case 'lemon':return <path d="M-27 0Q-16-27 8-19Q22-15 27 0Q17 26-8 20Q-23 14-27 0" fill="#e8cb53" stroke="#c5ad46" strokeWidth="2"/>;
- case 'watermelon':return <><path d="M-25-17H25Q23 25 0 25Q-23 25-25-17" fill="#7c9e60"/><path d="M-20-15H20Q17 19 0 19Q-17 19-20-15" fill="#d77c69"/><path d="M-9-5v4M8-5v4M0 8v4" stroke="#625948" strokeWidth="3"/></>;
- case 'balloon':return <><ellipse cy="-7" rx="18" ry="23" fill="#83aebb"/><path d="m0 15-4 6h8ZM0 21q9 8 0 13" fill="#83aebb" stroke="#617c83" strokeWidth="2"/></>;
+ case 'banana':return <g strokeLinejoin="round">
+  <path d="M-22-18C-19 3 9 13 27-6C24 23-16 32-27-13Z" fill="#f4c33e" stroke="#bc8924" strokeWidth="1.7"/>
+  <path d="M-26-12L-29-23-23-25-21-16ZM23-3l6-6 2 3-6 6Z" fill="#806235"/>
+  <path d="M-21-8Q-5 20 21 4" stroke="#ffe998" strokeWidth="3" fill="none"/>
+ </g>;
+ case 'lemon':return <g transform="rotate(-22)">
+  <path d="M-26-5Q-13-24 9-18L24-7Q34-5 28 4L23 6Q11 24-11 17L-24 6Q-34 5-31-3Z" fill="#f5cd35" stroke="#bd921e" strokeWidth="2"/>
+  <path d="M-17-5Q-8-15 4-12" fill="none" stroke="#fff1a9" strokeWidth="4" strokeLinecap="round"/>
+  <path d="M17-12Q10-31-8-26Q-5-12 17-12" fill="#669545"/>
+  <path d="M7 7h3M13 2h3M1 11h3" stroke="#c8941f" strokeWidth="2"/>
+ </g>;
+ case 'balloon':return <><ellipse cy="-7" rx="18" ry="23" fill="#669fb5"/><path d="M-12-10Q-12-20-5-23" stroke="#e2f6fc" strokeWidth="3" fill="none"/><path d="m0 15-4 6h8Z" fill="#437e91"/><path d="M0 21q9 8 0 13" stroke="#617c83" strokeWidth="2" fill="none"/></>;
  case 'star':return <path d="m0-27 8 17 19 3-14 13 3 20L0 17-17 26l3-20-14-13 20-3Z" fill="#dfba57"/>;
  case 'flower':return <><path d="M0 0V30M0 23q-18-14-19-3q9 10 19 3" fill="#82a16b" stroke="#82a16b" strokeWidth="3"/>{[0,60,120,180,240,300].map(a=><ellipse key={a} cy="-15" rx="8" ry="13" transform={`rotate(${a})`} fill="#d69b9a"/>)}<circle r="8" fill="#e8c35b"/></>;
  case 'leaf':return <><path d="M-24 24Q-35-17 24-27Q35 15-24 24" fill="#7d9f6b"/><path d="M-22 22 20-22M0 0-12-7M9-9 17 2" fill="none" stroke="#4f7955" strokeWidth="2"/></>;
- case 'fish':return <><path d="m-14 0-17-19v38Z" fill="#cf9b68"/><ellipse cx="5" rx="23" ry="16" fill="#dcad75"/><circle cx="18" cy="-4" r="3" fill="#485d50"/></>;
- case 'ball':return <><circle r="25" fill="#87aeba"/><path d="M-23-9Q-6 9 22-12M-5-24Q-23-2 7 24" stroke="#f2e5bd" strokeWidth="5" fill="none"/></>;
- case 'car':return <><path d="M-27-3h7l8-16h22L22-3h7v21h-56Z" fill="#b87b64"/><path d="m-8-15-5 12H15L7-15Z" fill="#dbe6dd"/><circle cx="-17" cy="18" r="8" fill="#516359"/><circle cx="18" cy="18" r="8" fill="#516359"/></>;
- case 'umbrella':return <><path d="M-29 0Q0-40 29 0Q16-8 10 0Q0-8-10 0Q-19-8-29 0" fill="#bda2b3"/><path d="M0-27v48q0 13 12 6" fill="none" stroke="#716455" strokeWidth="4"/></>;
- case 'cup':return <><path d="M15-13h10q14 22-10 24" fill="none" stroke="#92a995" strokeWidth="6"/><path d="M-24-20h41v38q-20 15-41 0Z" fill="#a0b6a1"/><ellipse cx="-3" cy="-20" rx="20" ry="5" fill="#e9e2cb"/></>;
- case 'book':return <><path d="M-25-22h42v47h-42q-7-4 0-10Z" fill="#a18caa"/><path d="M-25 15h41v10h-41q-7-5 0-10" fill="#f0e4c9"/><path d="M-13-10H7M-13-2H4" stroke="#f0e4c9" strokeWidth="3"/></>;
+ case 'fish':return <g>
+  <path d="M-14 0Q-23-13-31-15Q-26 0-31 15Q-23 12-14 0M-10-11Q-5-25 12-21L15-11M0 12L-8 22 12 15" fill="#c66d3d"/>
+  <path d="M-19 0Q-4-24 20-11L30-1 22 10Q1 25-19 0" fill="#eb9e52"/>
+  <path d="M11-12Q2 0 11 12M-10-5Q-4 0-10 5" stroke="#ffe4ae" strokeWidth="3" fill="none"/>
+  <circle cx="19" cy="-4" r="3.5" fill="#374744"/>
+ </g>;
+ case 'ball':return <g transform="scale(.83)"><SortingToyArt kind={id}/></g>;
+ case 'car':return <g transform="scale(.78)"><SortingTransportArt kind={id}/></g>;
+ case 'umbrella':return <><path d="M-29 0C-28-30 28-30 29 0Q16-8 10 0Q0-8-10 0Q-19-8-29 0" fill="#ae769b"/><path d="M-10 0Q-9-16 0-22Q9-16 10 0" fill="none" stroke="#edd2de" strokeWidth="2"/><path d="M0-26V21q0 15 12 5" fill="none" stroke="#716455" strokeWidth="4"/></>;
+ case 'cup':return <g transform="scale(.75)"><SortingTablewareArt kind={id}/></g>;
+ case 'book':return <><path d="M-21-24H24V26H-21Q-28 26-28 20V-17Q-28-24-21-24Z" fill="#a18caa"/><path d="M-21 15H22V23H-21Q-27 19-21 15" fill="#f0e4c9"/><path d="M-19-23V14M-10-11H16M-10-3H10" stroke="#f0e4c9" strokeWidth="3"/></>;
  case 'gift':return <><rect x="-24" y="-10" width="48" height="36" rx="2" fill="#c78d70"/><path d="M-28-15h56v12h-56Z" fill="#d6ab80"/><path d="M0-15v41" stroke="#eee0ac" strokeWidth="7"/><path d="M0-15Q-27-15-17-28Q-6-35 0-15Q8-37 20-27Q27-15 0-15" fill="none" stroke="#dfc981" strokeWidth="5"/></>;
- case 'carrot':return <><path d="M-14-13Q-6-22 8-13L-8 29Z" fill="#d7954f"/><path d="M-4-17q-15-26-4-17M-4-17q4-27 13-18" stroke="#7c9d60" strokeWidth="5" fill="none"/></>;
- case 'butterfly':return <><path d="M0-4C-40-49-36 20-6 9C-29 21-15 43 0 17C15 43 29 21 6 9C36 20 40-49 0-4" fill="#c7a26c"/><path d="M0-11v34M0-10-7-22M0-10 7-22" stroke="#655e4e" strokeWidth="4" fill="none"/></>;
+ case 'apple':case 'pear':case 'orange':case 'strawberry':case 'watermelon':case 'carrot':return <g transform="scale(.72)"><SortingProduceArt kind={id}/></g>;
+ case 'butterfly':return <><path d="M0-4C-40-49-36 20-6 9C-29 21-15 43 0 17C15 43 29 21 6 9C36 20 40-49 0-4" fill="#dd9346"/>{[-1,1].map(x=><g key={x}><ellipse cx={16*x} cy="-6" rx="7" ry="8" fill="#ffe09c"/><circle cx={10*x} cy="16" r="5" fill="#9a5c40"/></g>)}<path d="M0-11v34M0-10-7-22M0-10 7-22" stroke="#655e4e" strokeWidth="4" fill="none"/></>;
  }
 }

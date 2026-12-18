@@ -1,7 +1,7 @@
 import {AnimalArt,type AnimalName} from '../../AnimalArt';
 import {Line,Stone,Tuft,palette as p} from './shared';
 export function NatureDrawing({id}:{id:string}){
- if(['pigeon','frog','cricket','cicada','bee'].includes(id))return <g transform={['cricket','cicada'].includes(id)?'translate(-16 -12) scale(1.08)':undefined}><AnimalArt name={id as AnimalName}/></g>;
+ if(['pigeon','frog','cricket','cicada','bee'].includes(id))return <AnimalArt name={id as AnimalName}/>;
  switch(id){
  case 'rain':return <>
  <rect x="98" y="43" width="204" height="215" rx="7" fill={p.woodDark}/><rect x="106" y="51" width="188" height="199" rx="3" fill="#cadcda"/>

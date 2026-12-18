@@ -14,5 +14,5 @@ export function SortingItem({group,item}:{group:number;item:number}){
 }
 export function SortingArt({group,item=0,pair=false,otherGroup=group,otherItem=1}:{group:number;item?:number;pair?:boolean;otherGroup?:number;otherItem?:number}){
  if(pair)return <><g transform="translate(118 156) scale(2.05)"><SortingItem group={group} item={item}/></g><g transform="translate(282 156) scale(2.05)"><SortingItem group={otherGroup} item={otherItem}/></g></>;
- return <g transform="translate(200 155) scale(2.5)"><SortingItem group={group} item={item}/></g>;
+ return <g transform="translate(200 154) scale(2.85)"><SortingItem group={group} item={item}/></g>;
 }

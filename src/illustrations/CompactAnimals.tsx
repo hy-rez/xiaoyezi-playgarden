@@ -1,5 +1,5 @@
 import {Eye} from './Details';
-export function GuineaPig(){return <g>
+export function GuineaPig(){return <g transform="translate(0 10)">
  <path d="M153 230 L151 246 Q159 253 169 247 L173 229 M243 229 L248 247 Q259 253 264 245 L259 227" fill="#ad7957"/>
  <path d="M108 219 C104 193 124 173 153 171 C177 165 196 169 213 164 C228 152 253 153 271 169 C290 181 297 208 286 227 Q277 245 252 244 L151 246 Q115 246 108 219Z" fill="#bd8c65"/>
  <path d="M177 170 Q191 172 208 167 C199 186 196 218 207 244 L174 246 Q153 214 177 170Z" fill="#f2e7d1"/>

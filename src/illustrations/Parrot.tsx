@@ -11,8 +11,10 @@ export function Parrot(){return <g>
  <path d="M225 140 Q237 149 253 142" stroke="#dba796" strokeWidth="2" fill="none"/>
  <path d="M209 153 Q240 158 243 185 Q242 208 222 222 Q203 232 190 215 Q202 192 209 153Z" fill="#b6c786"/>
  <path d="M176 170 C194 151 215 160 218 181 Q221 202 191 225 Q173 214 173 193Z" fill="#4d9273"/>
+ <path d="M176 182Q176 207 158 237Q176 235 187 215L179 235Q206 221 211 195L192 208 198 191" fill="#286665"/>
+ <path d="M188 204L168 230M200 210L186 226" stroke="#78b99d" strokeWidth="2"/>
  <path d="M184 174 Q208 176 195 205 M181 186 Q202 191 187 213 M179 199 L182 215" fill="none" stroke="#8db18a" strokeWidth="1.7"/>
- <path d="M258 102 C280 95 295 113 282 137 Q278 123 264 121 L257 115Z" fill="#c57660"/>
+ <path d="M258 102 C280 95 295 113 282 137 Q278 123 264 121 L257 115Z" fill="#da5541"/>
  <path d="M264 120 Q275 122 280 130 Q268 137 260 123Z" fill="#845c4c"/>
  <path d="M265 105 Q280 102 284 115" stroke="#e2a081" strokeWidth="1.7" fill="none"/>
  <ellipse cx="248" cy="106" rx="6.5" ry="7" fill="#e9e3bd"/><Eye x={249} y={106} r={4}/>
